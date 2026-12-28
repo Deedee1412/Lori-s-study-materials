@@ -9,10 +9,16 @@ Elk vak heeft een eigen map. Alles van dat vak staat in die map.
 ```
 index.html                         ← de startpagina met alle vakken
 assets/                            ← de audiospeler (hier niets aan veranderen)
-samenleving-en-economie/           ← één vak
+samenleving-en-economie/           ← vak 1
     index.html                     ← overzicht van dit vak
     Mind map ... .html             ← mind map en flashcards
     audio/                         ← alle mp3's en audiogidsen van dit vak
+Wiskunde/                          ← vak 2
+    index.html                     ← overzicht van dit vak
+    Wiskunde_3DO ... .html         ← het lespakket
+Geschiedenis/                      ← vak 3
+    index.html                     ← overzicht van dit vak
+    Geschiedenis 3e graad ... .html ← de samenvatting
 ```
 
 ## Een nieuw vak toevoegen (voor mama)

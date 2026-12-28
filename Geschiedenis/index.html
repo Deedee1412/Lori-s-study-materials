@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geschiedenis</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --card: #fff;
+    --tx: #1d1d22;
+    --mu: #55555f;
+    --bd: #e3e0d8;
+    --ex: #fff6dd;
+    --on-a: #fff;
+    --a: #a8462b; --t: #f4f1ea;
+    --c1: #2660c4; --c2: #b8430f; --c3: #1b7a54; --c4: #7a44c4;
+    --c5: #8a5d00; --c6: #be2a5c; --c7: #0a7080;
+    --base: 19px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16161a;
+      --card: #202027;
+      --tx: #f1f0ec;
+      --mu: #b5b4bd;
+      --bd: #34343e;
+      --ex: #3a3320;
+      --on-a: #16161a;
+      --a: #f0937a; --t: #2a2a32;
+      --c1: #6ea0ff; --c2: #ff8a5c; --c3: #4fd1a0; --c4: #b88af0;
+      --c5: #f0b429; --c6: #ff7aa8; --c7: #4cc9db;
+    }
+  }
+  html.big { --base: 22px; }
+
+  * { box-sizing: border-box; }
+  html { font-size: var(--base); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--tx);
+    line-height: 1.7;
+    letter-spacing: 0.01em;
+    word-spacing: 0.06em;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 20px 96px;
+  }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--tx);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 24px;
+    font-size: 0.9rem;
+    color: var(--mu);
+  }
+  .size-btn {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 16px;
+    background: var(--card);
+    color: var(--tx);
+    border: 2px solid var(--bd);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .size-btn:hover { border-color: var(--tx); }
+  .home { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 2px solid var(--bd); border-radius: 8px; background: var(--card); color: var(--tx); text-decoration: none; font-weight: 700; }
+  .home:hover { border-color: var(--tx); }
+
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.7rem, 7vw, 2.6rem);
+    hyphens: auto;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 32px 0 14px;
+  }
+  .intro {
+    color: var(--mu);
+    font-size: 1.05rem;
+    max-width: 30em;
+    margin: 0;
+  }
+
+  .progress {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 28px 0 8px;
+    font-size: 0.9rem;
+  }
+  .segs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg {
+    width: 34px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--bd);
+  }
+  .seg.on { background: var(--c, var(--a)); }
+
+  h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin: 48px 0 4px;
+  }
+  .h2-sub { color: var(--mu); margin: 0 0 14px; font-size: 0.95rem; }
+
+  /* Leren en testen: grote klikbare kaarten */
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: stretch;
+    background: var(--card);
+    border: 2px solid var(--bd);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .item:hover { border-color: var(--c); }
+  .item a {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    color: inherit;
+    text-decoration: none;
+    min-height: 88px;
+  }
+  .item .n {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--c);
+  }
+  .item b {
+    display: block;
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .item .desc { display: block; color: var(--mu); font-size: 0.9rem; }
+  .item .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--on-a);
+    background: var(--c);
+    border-radius: 8px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+  .item a:hover b { color: var(--c); }
+
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: var(--t);
+    color: var(--tx);
+    border: 0;
+    border-left: 2px solid var(--bd);
+    padding: 0 18px;
+    cursor: pointer;
+  }
+  .check .box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--c);
+    border-radius: 5px;
+    background: var(--card);
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--on-a);
+  }
+  .item.is-done .check .box { background: var(--c); }
+  .item.is-done .check .box::after { content: "\2713"; }
+
+  /* Lijsten met links (video's en documenten) */
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding: 12px 18px;
+    background: var(--card);
+    border: 2px solid var(--bd);
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .list a:hover { border-color: var(--tx); }
+  .list b { display: block; }
+  .list .desc { display: block; color: var(--mu); font-size: 0.9rem; }
+  .list .arrow { font-size: 1.3rem; font-weight: 700; }
+
+  .note {
+    background: var(--ex);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 48px;
+  }
+  .note + .note { margin-top: 16px; }
+  .note b { display: block; }
+  .note p { margin: 4px 0 0; }
+
+  .item .pct { display: inline-block; margin-top: 6px; font-size: 0.8rem; font-weight: 700; color: var(--c); }
+
+  @media (max-width: 540px) {
+    html { --base: 18px; }
+    html.big { --base: 21px; }
+    main { padding: 0 16px 80px; }
+    h1 { margin-top: 24px; }
+    .item { grid-template-columns: 1fr; }
+    .item a { grid-template-columns: 2.2rem 1fr; padding: 16px 16px 12px; min-height: 0; }
+    .item .n { font-size: 1.7rem; }
+    .item .go { grid-column: 2; justify-self: start; margin-top: 4px; }
+    .check {
+      border-left: 0;
+      border-top: 2px solid var(--bd);
+      min-height: 48px;
+      justify-content: flex-start;
+      padding: 0 16px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="home" href="../index.html">&larr; Alle vakken</a>
+    <button class="size-btn" id="sizeBtn" type="button" aria-pressed="false">Tekst groter</button>
+  </div>
+
+  <h1>Geschiedenis</h1>
+  <p class="intro">3de graad, humane wetenschappen. Tik op een deel om het te lezen en vink aan als je het kent.</p>
+
+  <div class="progress" aria-live="polite">
+    <div class="segs"><span class="seg" style="--c: var(--c1)"></span><span class="seg" style="--c: var(--c4)"></span><span class="seg" style="--c: var(--c2)"></span><span class="seg" style="--c: var(--c3)"></span><span class="seg" style="--c: var(--c4)"></span><span class="seg" style="--c: var(--c5)"></span><span class="seg" style="--c: var(--c6)"></span><span class="seg" style="--c: var(--c7)"></span></div>
+    <span id="progressText">0 van 8 klaar</span>
+  </div>
+
+  <h2>Begin hier</h2>
+  <p class="h2-sub">Hoe het examen werkt en waar de punten zitten.</p>
+  <ul class="list">
+    <li><a href="Geschiedenis%203e%20graad%20Humane%20wetenschappen.html#e"><span><b>Het examen</b><span class="desc">Duur, soort vragen, wat je mag gebruiken en de punten per deel.</span></span><span class="arrow">&rarr;</span></a></li>
+  </ul>
+
+  <h2>Samenvatting per deel</h2>
+  <p class="h2-sub">Onderaan elk deel staat wat je op het examen kan krijgen.</p>
+  <ol class="toc">
+    <li class="item" data-id="d1" style="--c: var(--c1)">
+      <a href="Geschiedenis%203e%20graad%20Humane%20wetenschappen.html#d1">
+        <span class="n">1</span>
+        <span>
+          <b>Het referentiekader</b>
+          <span class="desc">7 periodes, 4 domeinen, woorden over tijd en ruimte.</span>
+          <span class="pct">7,5% van de punten</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+    <li class="item" data-id="k" style="--c: var(--c4)">
+      <a href="Geschiedenis%203e%20graad%20Humane%20wetenschappen.html#k">
+        <span class="n">K</span>
+        <span>
+          <b>Kenmerken</b>
+          <span class="desc">Je gereedschapskist: politiek, sociaal, cultureel en economisch.</span>
+          <span class="pct">hoort bij deel 2 en 3</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+    <li class="item" data-id="d2" style="--c: var(--c2)">
+      <a href="Geschiedenis%203e%20graad%20Humane%20wetenschappen.html#d2">
+        <span class="n">2</span>
+        <span>
+          <b>Moderne tijd</b>
+          <span class="desc">Van het Congres van Wenen tot en met de Tweede Wereldoorlog.</span>
+          <span class="pct">30% van de punten</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+    <li class="item" data-id="d3" style="--c: var(--c3)">
+      <a href="Geschiedenis%203e%20graad%20Humane%20wetenschappen.html#d3">
+        <span class="n">3</span>
+        <span>
+          <b>Hedendaagse tijd</b>
+          <span class="desc">Koude Oorlog, Europa, dekolonisatie, België en China.</span>
+          <span class="pct">22,5% van de punten</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+    <li class="item" data-id="d4" style="--c: var(--c4)">
+      <a href="Geschiedenis%203e%20graad%20Humane%20wetenschappen.html#d4">
+        <span class="n">4</span>
+        <span>
+          <b>Vergelijken</b>
+          <span class="desc">Westerse en niet-westerse samenlevingen naast elkaar.</span>
+          <span class="pct">5% van de punten</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+    <li class="item" data-id="d5" style="--c: var(--c5)">
+      <a href="Geschiedenis%203e%20graad%20Humane%20wetenschappen.html#d5">
+        <span class="n">5</span>
+        <span>
+          <b>Bronnen en kunst</b>
+          <span class="desc">Bronnen en kunst analyseren, telkens in 4 stappen.</span>
+          <span class="pct">20% van de punten</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+    <li class="item" data-id="d6" style="--c: var(--c6)">
+      <a href="Geschiedenis%203e%20graad%20Humane%20wetenschappen.html#d6">
+        <span class="n">6</span>
+        <span>
+          <b>Historische beeldvorming</b>
+          <span class="desc">12 redeneerwijzen en standplaatsgebondenheid.</span>
+          <span class="pct">5% van de punten</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+    <li class="item" data-id="d7" style="--c: var(--c7)">
+      <a href="Geschiedenis%203e%20graad%20Humane%20wetenschappen.html#d7">
+        <span class="n">7</span>
+        <span>
+          <b>Verleden, heden, toekomst</b>
+          <span class="desc">Collectieve herinnering en de democratische rechtsstaat.</span>
+          <span class="pct">10% van de punten</span>
+        </span>
+        <span class="go">Openen &rarr;</span>
+      </a>
+      <button class="check" type="button" aria-pressed="false"><span class="box"></span><span class="lbl">Klaar?</span></button>
+    </li>
+  </ol>
+
+  <div class="note">
+    <b>Waar begin je best?</b>
+    <p>Moderne tijd en hedendaagse tijd zijn samen 52,5% van de punten. Bronnen zijn 20%, dus oefen die veel.</p>
+  </div>
+  <div class="note">
+    <b>Zelf kiezen: 2 kunststromingen</b>
+    <p>Kies er 1 bij de moderne tijd en 1 bij de hedendaagse tijd. Leer de kenmerken en de belangrijkste kunstenaars.</p>
+  </div>
+  <div class="note">
+    <b>Het examen</b>
+    <p>150 minuten, digitaal in Brussel. Geen giscorrectie, vul altijd iets in. ID mee. Gsm, smartwatch en samenvattingen in de locker. Afsluiten kan pas na 15 minuten.</p>
+  </div>
+</main>
+
+<script>
+  /* Voortgang per vak: de mapnaam van het vak zit in de sleutel */
+  var VAK = location.pathname.split("/").slice(-2, -1)[0] || "vak";
+  var KEY_DONE = "lori-study-done:" + VAK;
+  var KEY_BIG = "lori-study-big";
+
+  function load(key, fallback) {
+    try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  var done = load(KEY_DONE, {});
+  var items = document.querySelectorAll(".item");
+  var segs = document.querySelectorAll(".seg");
+
+  function render() {
+    var count = 0;
+    items.forEach(function (item, i) {
+      var isDone = !!done[item.dataset.id];
+      var btn = item.querySelector(".check");
+      item.classList.toggle("is-done", isDone);
+      segs[i].classList.toggle("on", isDone);
+      btn.setAttribute("aria-pressed", isDone);
+      btn.querySelector(".lbl").textContent = isDone ? "Klaar" : "Klaar?";
+      if (isDone) count++;
+    });
+    document.getElementById("progressText").textContent =
+      count === items.length ? "Alles klaar, goed gedaan!" : count + " van " + items.length + " klaar";
+  }
+
+  items.forEach(function (item) {
+    item.querySelector(".check").addEventListener("click", function () {
+      done[item.dataset.id] = !done[item.dataset.id];
+      save(KEY_DONE, done);
+      render();
+    });
+  });
+
+  var sizeBtn = document.getElementById("sizeBtn");
+  function applySize(big) {
+    document.documentElement.classList.toggle("big", big);
+    sizeBtn.textContent = big ? "Tekst kleiner" : "Tekst groter";
+    sizeBtn.setAttribute("aria-pressed", big);
+  }
+  var big = load(KEY_BIG, false);
+  applySize(big);
+  sizeBtn.addEventListener("click", function () {
+    big = !big;
+    save(KEY_BIG, big);
+    applySize(big);
+  });
+
+  render();
+</script>
+</body>
+</html>
